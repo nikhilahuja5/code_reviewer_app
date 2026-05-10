@@ -1,0 +1,40 @@
+<div class="main-container">
+  <header>
+    <h1>Code Review Assistant</h1>
+    <p>Select your language and paste your snippet below.</p>
+  </header>
+
+  <section class="user-area">
+    <div class="control-bar">
+      <label for="lang-select">Programming Language:</label>
+      <select
+        id="lang-select"
+        [ngModel]="selectedLanguage()"
+        (ngModelChange)="selectedLanguage.set($event)"
+        [ngModelOptions]="{standalone: true}">
+        <option *ngFor="let lang of languages" [value]="lang.value">
+          {{ lang.name }}
+        </option>
+      </select>
+    </div>
+
+    <textarea 
+      [ngModel]="sourceCode()" 
+      (ngModelChange)="sourceCode.set($event)"
+      placeholder="/* Paste your code here... */"
+      spellcheck="false">
+    </textarea>
+
+    <button (click)="onReviewSubmit()" [disabled]="isAnalyzing()">
+      {{ isAnalyzing() ? 'Analyzing...' : 'Submit Code' }}
+    </button>
+  </section>
+
+  <section class="review-area" *ngIf=" reviewResult() || isAnalyzing()">
+    <h3>Review Feedback</h3>
+    <div class="feedback-content">
+      <div *ngIf="isAnalyzing()" class="loader">Thinking...</div>
+      <pre *ngIf="!isAnalyzing()" class="review-text">{{ reviewResult() }}</pre>
+    </div>
+  </section>
+</div>

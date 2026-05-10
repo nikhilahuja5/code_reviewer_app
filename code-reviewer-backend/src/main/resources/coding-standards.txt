@@ -1,0 +1,31 @@
+Every function or method should have a single, clearly defined responsibility. If a function is doing more than one thing — for example, fetching data and also formatting it — split it into two separate functions. A function that is hard to name without using the word "and" is a strong signal it is doing too much.
+
+Functions and methods should be short and focused. A good rule of thumb is that a function should fit on one screen without scrolling, typically under 30 lines. If a function grows beyond this, extract logical steps into well-named helper functions. Short functions are easier to read, test, and debug in isolation.
+
+Use descriptive, meaningful names for all variables, functions, classes, and files. A name should communicate intent clearly enough that a reader does not need to read the implementation to understand what it does. Avoid single-letter variable names except in very short loop counters. Avoid abbreviations that are not universally understood.
+
+Never hardcode secrets, API keys, passwords, or credentials anywhere in source code. These must be stored in environment variables or configuration files that are excluded from version control. Committing a secret to a repository — even temporarily — is a security vulnerability, as git history preserves it permanently even after deletion.
+
+Always handle errors explicitly. Never silently swallow an exception or error by catching it and doing nothing. If an error cannot be handled at the current level, it must be propagated to the caller or logged with enough context to debug it later. Unhandled errors cause silent failures that are extremely difficult to diagnose in production.
+
+Validate all inputs at the boundary where they enter the system — at the API endpoint, CLI argument parser, or form handler. Do not assume that inputs are valid deeper in the codebase. Check for null or empty values, enforce type constraints, and reject invalid data as early as possible with a clear, descriptive error message.
+
+Avoid magic numbers and magic strings. Any literal value that carries meaning — such as a timeout of 5000, a status code of 404, or a role name of "admin" — must be extracted into a named constant or configuration value. This makes the intent clear and allows the value to be changed in one place.
+
+Never return null to represent the absence of a value when the language offers a better alternative. Use Optional, Maybe, or the language-appropriate nullable type to make the absence explicit. When returning a collection that happens to be empty, return an empty collection, not null. Null returns force every caller to add a null check or risk a runtime crash.
+
+Prefer immutable data structures over mutable ones where possible. Once a value is created, it should not be changed. If a transformation is needed, create a new value rather than modifying the existing one. Immutability eliminates an entire class of bugs caused by shared mutable state, especially in concurrent or asynchronous code.
+
+Keep variable scope as narrow as possible. Declare a variable as close to where it is used as first possible. Avoid declaring variables at the top of a function and using them many lines later. A wide scope forces the reader to track the variable's state across many lines and increases the chance of accidental misuse.
+
+Use guard clauses to handle edge cases and error conditions at the top of a function, returning early rather than wrapping the main logic in nested if-else blocks. Deep nesting makes code hard to follow. A flat structure with early returns is easier to read because the reader can eliminate invalid states one by one before reaching the main logic.
+
+Separate business logic from infrastructure concerns such as database access, HTTP calls, file I/O, and logging. Business logic should be expressible in plain functions or classes with no dependency on specific frameworks or external systems. This separation makes the core logic testable without needing a real database or network connection.
+
+Write code that is easy to delete, not just easy to extend. Avoid over-engineering abstractions for requirements that do not yet exist. Solve the problem in front of you. Three similar lines of code are often better than a premature abstraction that makes the code harder to understand and modify when the real requirements emerge.
+
+Duplication in code is a maintenance liability. When the same logic appears in two or more places, a bug fix or behaviour change must be applied to all copies — and it is easy to miss one. Extract shared logic into a single function or module that can be reused. The rule is: if you copy and paste code, that is a signal to refactor.
+
+Every public function or module that can fail should communicate failure clearly through its return type or exception mechanism. Do not use return codes mixed with exceptions. Do not use exceptions for normal control flow. Choose one error-handling strategy consistently across the codebase and stick to it.
+
+Logging should be structured and at the right level. Log enough information at the point of failure to reproduce and understand the problem without running the code again. Use log levels consistently: DEBUG for detailed tracing during development, INFO for normal operational events, WARN for recoverable unexpected states, ERROR for failures that require attention.
